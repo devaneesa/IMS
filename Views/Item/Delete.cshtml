@@ -1,0 +1,43 @@
+@model IMS.Models.ItemModel
+
+@{
+    ViewData["Title"] = "Delete Item";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-danger text-white py-3">
+                    <h4 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Delete Item</h4>
+                </div>
+                <div class="card-body p-4 text-center">
+                    <p class="lead mb-4">Are you sure you want to delete this item?</p>
+                    
+                    <div class="bg-light rounded p-3 mb-4 text-start">
+                        <div class="row mb-2">
+                            <div class="col-4 fw-bold text-muted">Name</div>
+                            <div class="col-8">@Html.DisplayFor(model => model.Name)</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-4 fw-bold text-muted">Price</div>
+                            <div class="col-8">@Model.Price.ToString("N2")</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-4 fw-bold text-muted">Quantity</div>
+                            <div class="col-8">@Html.DisplayFor(model => model.Quantity)</div>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <a asp-action="ManageItem" class="btn btn-outline-secondary px-4">No, Keep It</a>
+                            <button type="submit" class="btn btn-danger px-4 shadow-sm">Yes, Delete It</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

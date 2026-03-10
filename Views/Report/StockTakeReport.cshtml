@@ -1,0 +1,107 @@
+@model IEnumerable<IMS.Models.StockTakeReportViewModel>
+
+@{
+    ViewData["Title"] = "Stock Take History Report";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow border-0 landing-card">
+        <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
+            <h4 class="mb-0 fw-bold"><i class="bi bi-clipboard-check me-2"></i>Stock Take History Report</h4>
+            <a href="@Url.Action("ManageReports", "Report")" class="btn btn-sm btn-outline-light"><i class="bi bi-arrow-left me-1"></i>Back</a>
+        </div>
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table id="reportTable" class="table table-hover w-100">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Item Name</th>
+                            <th>Item Code</th>
+                            <th class="text-center">System Qty</th>
+                            <th class="text-center">Counted Qty</th>
+                            <th class="text-center">Variance</th>
+                            <th class="text-center">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Date.ToString("dd MMM yyyy HH:mm")</td>
+                                <td class="fw-bold">@item.ItemName</td>
+                                <td class="text-muted">@item.ItemCode</td>
+                                <td class="text-center">@item.SystemQty</td>
+                                <td class="text-center fw-bold">@item.CountedQty</td>
+                                <td class="text-center fw-bold @(item.Variance == 0 ? "text-muted" : (item.Variance > 0 ? "text-success" : "text-danger"))">
+                                    @(item.Variance > 0 ? "+" + item.Variance : item.Variance.ToString())
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge @(item.Variance == 0 ? "bg-secondary" : (item.Variance > 0 ? "bg-success" : "bg-danger"))">
+                                        @(item.Variance == 0 ? "Balanced" : (item.Variance > 0 ? "Excess" : "Missing"))
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- DataTables CSS/JS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css">
+    
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    
+    <!-- DataTables Buttons for Export -->
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('#reportTable').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        className: 'btn btn-black btn-sm me-2 rounded',
+                        text: '<i class="bi bi-file-earmark-excel me-1"></i> Excel',
+                        title: 'Stock Take History (' + new Date().toLocaleDateString() + ')',
+                        messageTop: 'Exported Date: ' + new Date().toLocaleString() + '\nUser: @(User.Identity?.Name ?? "Anonymous")\nFilters: None'
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        className: 'btn btn-black btn-sm me-2 rounded',
+                        text: '<i class="bi bi-file-earmark-pdf me-1"></i> PDF',
+                        title: 'Stock Take History Report',
+                        orientation: 'portrait',
+                        pageSize: 'A4',
+                        messageTop: 'Exported Date: ' + new Date().toLocaleString() + '\nUser: @(User.Identity?.Name ?? "Anonymous")\nFilters: None'
+                    }
+                ],
+                order: [[0, 'desc']],
+                pageLength: 25,
+                language: {
+                    search: "_INPUT_",
+                    searchPlaceholder: "Search report..."
+                }
+            });
+        });
+    </script>
+}
+
+<style>
+    .dt-buttons { margin-bottom: 20px; }
+    .dataTables_filter { margin-bottom: 20px; }
+    .table thead th { border-top: 0; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; }
+</style>

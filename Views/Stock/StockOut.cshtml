@@ -1,0 +1,71 @@
+@model IMS.Models.StockTransactionViewModel
+
+@{
+    ViewData["Title"] = "Stock Out";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <partial name="_StockNav" />
+        </div>
+        <div class="col-md-7">
+            <div class="card shadow border-0">
+                <div class="card-header bg-dark text-white py-3">
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-dash-square me-2"></i>Record Stock Out</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="StockOut">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        <div class="form-floating mb-3">
+                            <select asp-for="ItemId" class="form-select" asp-items="ViewBag.Items">
+                                <option value="">-- Select Item --</option>
+                            </select>
+                            <label asp-for="ItemId">Item Name</label>
+                            <span asp-validation-for="ItemId" class="text-danger"></span>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-md">
+                                <div class="form-floating">
+                                    <input asp-for="Quantity" class="form-control" placeholder="Quantity" type="number" min="1" required />
+                                    <label asp-for="Quantity"></label>
+                                    <span asp-validation-for="Quantity" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md">
+                                <div class="form-floating">
+                                    <input asp-for="Date" class="form-control" type="date" required />
+                                    <label asp-for="Date"></label>
+                                    <span asp-validation-for="Date" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Reference" class="form-control" placeholder="Reference (Sale / Issue No)" />
+                            <label asp-for="Reference">Reference (Sale / Issue No)</label>
+                            <span asp-validation-for="Reference" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <textarea asp-for="Remarks" class="form-control" placeholder="Remarks" style="height: 100px"></textarea>
+                            <label asp-for="Remarks"></label>
+                            <span asp-validation-for="Remarks" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="StockBalance" class="btn btn-outline-secondary px-4">Cancel</a>
+                            <button type="submit" class="btn btn-black px-5 shadow-sm">Save Stock Out</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

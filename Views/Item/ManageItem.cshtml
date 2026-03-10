@@ -1,0 +1,75 @@
+﻿@model IEnumerable<IMS.Models.ItemModel>
+
+@{
+    ViewData["Title"] = "Manage Items";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-black fw-bold"><i class="bi bi-box-seam me-2"></i>Manage Items</h1>
+        <a asp-action="Create" class="btn btn-black shadow-sm px-4">
+            <i class="bi bi-plus-circle me-1"></i> Add New Item
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table id="itemsTable" class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.Name)</th>
+                            <th>Item Code</th>
+                            <th>@Html.DisplayNameFor(model => model.Description)</th>
+                            <th>@Html.DisplayNameFor(model => model.Price)</th>
+                            <th>@Html.DisplayNameFor(model => model.Quantity)</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold">@Html.DisplayFor(modelItem => item.Name)</td>
+                                <td>@Html.DisplayFor(modelItem => item.ItemCode)</td>
+                                <td class="text-muted">@Html.DisplayFor(modelItem => item.Description)</td>
+                                <td>@item.Price.ToString("N2")</td>
+                                <td>
+                                    <span class="badge @(item.Quantity < 10 ? "bg-dark" : "bg-secondary text-white")">
+                                        @Html.DisplayFor(modelItem => item.Quantity)
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="EditItem" asp-route-id="@item.Id" class="btn btn-outline-black" title="Edit">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-secondary" title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Data table initialization if needed, although standard Bootstrap table is used.
+            // If DataTables.net is preferred, it can be initialized here.
+        });
+    </script>
+}
+
+<style>
+    .card { border-radius: 12px; overflow: hidden; }
+    .table thead th { border-top: 0; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; }
+    .btn-group .btn { padding: 0.4rem 0.6rem; }
+    .badge { font-weight: 500; font-size: 0.9rem; border-radius: 6px; }
+</style>

@@ -1,0 +1,27 @@
+<div class="card shadow-sm border-0 h-100">
+    <div class="card-header bg-dark text-white py-3">
+        <h5 class="mb-0"><i class="bi bi-layers-half me-2"></i>Stock Menu</h5>
+    </div>
+    <div class="list-group list-group-flush pt-2">
+        <a asp-action="StockBalance" class="list-group-item list-group-item-action border-0 py-3 @(ViewContext.RouteData.Values["action"]?.ToString() == "StockBalance" ? "active rounded-3 mx-2 mb-1" : "mx-2 mb-1")">
+            <i class="bi bi-graph-up-arrow me-2"></i> Stock Balance
+        </a>
+        <a asp-action="StockIn" class="list-group-item list-group-item-action border-0 py-3 @(ViewContext.RouteData.Values["action"]?.ToString() == "StockIn" ? "active rounded-3 mx-2 mb-1" : "mx-2 mb-1")">
+            <i class="bi bi-plus-square me-2"></i> Stock In
+        </a>
+        <a asp-action="StockOut" class="list-group-item list-group-item-action border-0 py-3 @(ViewContext.RouteData.Values["action"]?.ToString() == "StockOut" ? "active rounded-3 mx-2 mb-1" : "mx-2 mb-1")">
+            <i class="bi bi-dash-square me-2"></i> Stock Out
+        </a>
+    </div>
+</div>
+
+<style>
+    .list-group-item.active {
+        background-color: #000; 
+        border-color: #000;
+    }
+    .list-group-item:hover:not(.active) {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+</style>

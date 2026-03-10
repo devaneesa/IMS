@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Reports Dashboard";
+}
+
+<div class="container mt-4">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 fw-bold text-black mb-3">Inventory Reports</h1>
+            <p class="lead text-muted">Generate and export detailed analytics for your inventory.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <!-- Current Stock Report -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg dash-card text-center p-4">
+                <div class="card-body">
+                    <div class="bg-black text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-box-seam fs-1"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3">Current Stock</h3>
+                    <p class="text-muted mb-4">View real-time availability of all items in your inventory.</p>
+                    <a href="@Url.Action("CurrentStock", "Report")" class="btn btn-black w-100 py-2">Open Report</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock Take Report -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg dash-card text-center p-4">
+                <div class="card-body">
+                    <div class="bg-dark text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-clipboard-check fs-1"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3">Stock Take History</h3>
+                    <p class="text-muted mb-4">Analyze physical count variances and reconciliation history.</p>
+                    <a href="@Url.Action("StockTakeReport", "Report")" class="btn btn-black w-100 py-2">Open Report</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock Movement Report -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg dash-card text-center p-4">
+                <div class="card-body">
+                    <div class="bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-arrow-left-right fs-1"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3">Stock Movement</h3>
+                    <p class="text-muted mb-4">Track inbound and outbound movements for specific dates.</p>
+                    <a href="@Url.Action("StockMovement", "Report")" class="btn btn-black w-100 py-2">Open Report</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
